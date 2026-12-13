@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNPSC Gr-IIA Mains Test Series Tracker (2026–2027)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for tabular countdown digits -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    body.widget-mode .hide-in-widget {
+      display: none !important;
+    }
+    body.widget-mode .main-container {
+      max-width: 540px !important;
+      padding-top: 0.75rem !important;
+      padding-bottom: 1.5rem !important;
+    }
+    .test-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .test-card:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-slate-950 transition-colors duration-200">
+
+  <!-- Toast / Status Banner Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation & Utility Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-sm shadow-amber-500/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 16l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            TNPSC Gr-IIA <span class="text-amber-500">Mains Radar</span>
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Shankar IAS Academy • Batch 1 (2026–2027) • 2:00 PM – 5:00 PM</p>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Widget Mode Toggle -->
+        <button id="btn-widget-mode" type="button" title="Toggle Compact Widget View (ideal for pinning in a corner browser window)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span id="widget-mode-label">Widget View</span>
+        </button>
+
+        <!-- Browser Notification Alert Toggle -->
+        <button id="btn-notify-toggle" type="button" title="Enable Desktop/Browser Reminders for tests within 24 hours"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg id="notify-icon" class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notify-label" class="hidden md:inline">Alerts Off</span>
+        </button>
+
+        <!-- Reset to Default 40-Test Schedule -->
+        <button id="btn-reset-default" type="button" title="Reset schedule back to default 40 TNPSC Gr-IIA tests"
+          class="hide-in-widget inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span class="hidden sm:inline">Reset 40-Test</span>
+        </button>
+
+        <!-- Export JSON -->
+        <button id="btn-export" type="button" title="Export backup JSON file"
+          class="hide-in-widget inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="hidden sm:inline">Backup</span>
+        </button>
+
+        <!-- Import JSON -->
+        <label title="Restore from JSON file"
+          class="hide-in-widget inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span class="hidden sm:inline">Restore</span>
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+
+        <!-- Dark Mode Toggle -->
+        <button id="btn-theme-toggle" type="button" aria-label="Toggle Dark Mode"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6 transition-all duration-200">
+
+    <!-- 1. HERO SPOTLIGHT BANNER ("Next Upcoming Test") -->
+    <section id="hero-spotlight" aria-label="Next Upcoming Test Spotlight"
+      class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-white p-5 sm:p-7 shadow-xl border border-amber-500/25">
+      <!-- Subtle decorative glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+      <div id="hero-content" class="relative z-10">
+        <!-- Dynamically populated by JS -->
+      </div>
+
+      <!-- Overall Progress Bar Strip -->
+      <div class="relative z-10 mt-6 pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-slate-300 font-medium">TNPSC Gr-IIA Test Series Completion</span>
+          <span id="overall-progress-text" class="font-mono font-semibold text-amber-400">7 / 40 Tests (17.5%)</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width: 17.5%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK ADD & BULK IMPORT SECTION (Collapsed by default since 40 tests are pre-loaded) -->
+    <section class="hide-in-widget rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <h2 id="form-heading" class="text-sm font-bold text-slate-900 dark:text-white">Add Extra Test (e.g., Tamil Eligibility Tests 1–5)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-open-bulk" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/20 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            Bulk Paste Timetable
+          </button>
+          <button id="btn-toggle-form" type="button" aria-expanded="false"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+            title="Expand/Collapse Add Form">
+            <span id="toggle-form-text">Show Form</span>
+            <svg id="chevron-form" class="w-4 h-4 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Add / Edit Form (Hidden initially so user immediately sees Test 08 & full schedule) -->
+      <form id="test-form" class="hidden p-5 space-y-4">
+        <input type="hidden" id="edit-test-id" value="" />
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-5">
+            <label for="input-title" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Test Name / Code <span class="text-rose-500">*</span>
+            </label>
+            <input id="input-title" type="text" required placeholder="e.g., Tamil Eligibility Test - 1 (100 Marks)"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition" />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="input-datetime" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Test Date &amp; Start Time <span class="text-rose-500">*</span>
+            </label>
+            <input id="input-datetime" type="datetime-local" required
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition" />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="input-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Phase / Unit Tag
+            </label>
+            <input id="input-subject" type="text" list="subject-suggestions" placeholder="e.g., Tamil Eligibility"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition" />
+            <datalist id="subject-suggestions">
+              <option value="Phase 1 - Foundation"></option>
+              <option value="Unit I - TN History"></option>
+              <option value="Unit II - Administration"></option>
+              <option value="Unit III - Science & Tech"></option>
+              <option value="Unit IV - TN Economy"></option>
+              <option value="Unit V - TN Geography"></option>
+              <option value="Revision Test"></option>
+              <option value="Phase 3 - Thematic"></option>
+              <option value="Phase 4 - Full Unit"></option>
+              <option value="Phase 4 - Full Mock"></option>
+              <option value="Tamil Eligibility"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="input-syllabus" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Syllabus Topics / Current Affairs / Reasoning Portions
+            </label>
+            <span class="text-[11px] text-slate-400">Separate items with commas or new lines for clickable revision pills</span>
+          </div>
+          <textarea id="input-syllabus" rows="2"
+            placeholder="e.g., Essay Writing, Precis Writing, Comprehension, Hints Development, Thirukkural Essay"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button id="btn-cancel-edit" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+            Cancel Edit
+          </button>
+          <button id="btn-submit-test" type="submit"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span id="submit-btn-text">Add Test to Tracker</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. INTERACTIVE TEST SCHEDULE LIST & FILTERS -->
+    <section aria-label="Test Series Schedule" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Status Filter Pills (Defaulting to 'upcoming' so Test 08 is right at the top) -->
+        <div id="filter-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button data-filter="upcoming" type="button"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-amber-500 text-slate-950 shadow-sm">
+            Upcoming (<span id="count-upcoming">33</span>)
+          </button>
+          <button data-filter="completed" type="button"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            Completed (<span id="count-completed">7</span>)
+          </button>
+          <button data-filter="all" type="button"
+            class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+            All (<span id="count-all">40</span>)
+          </button>
+        </div>
+
+        <!-- Search & Unit/Phase Filter -->
+        <div class="hide-in-widget flex items-center gap-2">
+          <div class="relative flex-1 sm:w-56">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" type="text" placeholder="Search test, CA month, topic..."
+              class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+          </div>
+          <select id="subject-filter" aria-label="Filter by Unit or Phase"
+            class="px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer">
+            <option value="ALL">All Units &amp; Phases</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Test Cards List -->
+      <div id="test-list" class="space-y-3">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BULK PASTE TIMETABLE MODAL -->
+  <div id="bulk-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Bulk Paste Additional Tests</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Append multiple test dates (such as Tamil Eligibility Tests) in one click</p>
+        </div>
+        <button id="btn-close-bulk" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-3.5 border border-slate-200/80 dark:border-slate-700/80 text-xs space-y-1.5">
+          <p class="font-semibold text-slate-700 dark:text-slate-200">Format (one test per line using <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono">|</code> separator):</p>
+          <p class="font-mono text-[11px] text-amber-600 dark:text-amber-400">YYYY-MM-DD [HH:MM] | Test Title | Unit/Phase | Syllabus Topics (comma-separated)</p>
+          <pre class="font-mono text-[11px] text-slate-600 dark:text-slate-300 overflow-x-auto pt-1">2027-01-12 14:00 | Tamil Eligibility Test - 1 | Tamil Eligibility | Essay Writing, Precis Writing, Comprehension (100 Marks)</pre>
+        </div>
+
+        <textarea id="bulk-textarea" rows="5" placeholder="Paste your schedule lines here..."
+          class="w-full px-3.5 py-3 rounded-xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40"></textarea>
+
+        <div class="flex items-center justify-end gap-2.5">
+          <button id="btn-cancel-bulk" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            Cancel
+          </button>
+          <button id="btn-import-bulk" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm cursor-pointer">
+            Import Lines
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (Replaces window.confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300">Are you sure?</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          Cancel
+        </button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Storage Keys (versioned for pre-loaded TNPSC 40-Test Batch 1 dataset)
+      const STORAGE_KEY = 'tnpsc_gr2a_mains_b1_2026_tests_v2';
+      const THEME_KEY = 'tnpsc_gr2a_mains_theme_v2';
+      const NOTIFY_KEY = 'tnpsc_gr2a_mains_notify_v2';
+      const NOTIFIED_IDS_KEY = 'tnpsc_gr2a_mains_notified_ids_v2';
+
+      // Application State
+      let tests = [];
+      let currentFilter = 'upcoming'; // 'upcoming' | 'completed' | 'all'
+      let currentSubject = 'ALL';
+      let searchQuery = '';
+      let notificationsEnabled = false;
+      let confirmCallback = null;
+
+      // DOM Elements Cache
+      const elHeroContent = document.getElementById('hero-content');
+      const elOverallProgressText = document.getElementById('overall-progress-text');
+      const elOverallProgressBar = document.getElementById('overall-progress-bar');
+      const elTestList = document.getElementById('test-list');
+      const elSubjectFilter = document.getElementById('subject-filter');
+      const elSearchInput = document.getElementById('search-input');
+
+      // Form Elements
+      const elTestForm = document.getElementById('test-form');
+      const elEditId = document.getElementById('edit-test-id');
+      const elInputTitle = document.getElementById('input-title');
+      const elInputDatetime = document.getElementById('input-datetime');
+      const elInputSubject = document.getElementById('input-subject');
+      const elInputSyllabus = document.getElementById('input-syllabus');
+      const elFormHeading = document.getElementById('form-heading');
+      const elSubmitBtnText = document.getElementById('submit-btn-text');
+      const elCancelEditBtn = document.getElementById('btn-cancel-edit');
+
+      /**
+       * Generate unique ID
+       */
+      function uid() {
+        return 'test_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+      }
+
+      /**
+       * Parse raw syllabus string into structured topic objects
+       */
+      function parseSyllabusItems(rawText) {
+        if (!rawText || !rawText.trim()) return [];
+        return rawText
+          .split(/[\n,]+/)
+          .map(item => item.trim())
+          .filter(Boolean)
+          .map(text => ({ text, done: false }));
+      }
+
+      /**
+       * Complete 40-Test Pre-Loaded Dataset: Shankar IAS Academy TNPSC Gr-IIA Mains (Batch 1, 2026-2027)
+       * Tests 01–07 marked completed; Test 08 (Dec 15, 2026 14:00) active/upcoming.
+       */
+      function getPreloadedTnpscTests() {
+        const rawSchedule = [
+          {
+            id: 'tnpsc_t01',
+            date: '2026-11-20T14:00:00+05:30',
+            title: 'Test 01: 6th to 10th Std History',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['6th to 10th Std History (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t02',
+            date: '2026-11-24T14:00:00+05:30',
+            title: 'Test 02: 11th & 12th Std History',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['11th & 12th Std History (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t03',
+            date: '2026-11-27T14:00:00+05:30',
+            title: 'Test 03: 6th to 12th Std Civics',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['6th to 12th Std Civics (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t04',
+            date: '2026-12-01T14:00:00+05:30',
+            title: 'Test 04: 9th & 10th Std Science',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['9th & 10th Std Science (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t05',
+            date: '2026-12-04T14:00:00+05:30',
+            title: 'Test 05: 6th to 12th Std Economy',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['6th to 12th Std Economy (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t06',
+            date: '2026-12-08T14:00:00+05:30',
+            title: 'Test 06: 6th to 12th Std Geography',
+            subject: 'Phase 1 - Foundation',
+            completed: true,
+            topics: ['6th to 12th Std Geography (Based on Syllabus Topics, 200 Qns)']
+          },
+          {
+            id: 'tnpsc_t07',
+            date: '2026-12-11T14:00:00+05:30',
+            title: 'Test 07: Modern History of TN (Part 1)',
+            subject: 'Unit I - TN History',
+            completed: true,
+            topics: [
+              'Advent of Europeans',
+              'Anglo-French/Mysore/Maratha Wars',
+              'Poligar Rebellion & Vellore Mutiny',
+              '18th-19th C Socio-Religious Reforms',
+              'EIC Reforms in TN',
+              'CA: March 2026',
+              'Reasoning: Analogy & Classification'
+            ]
+          },
+          {
+            id: 'tnpsc_t08',
+            date: '2026-12-15T14:00:00+05:30',
+            title: 'Test 08: Freedom Struggle in TN',
+            subject: 'Unit I - TN History',
+            completed: false,
+            topics: [
+              'Emergence of Freedom Struggle in TN',
+              'Madras Native Assoc & Madras Mahajana Sabha',
+              'Swadeshi, Moderates/Extremists & Home Rule',
+              'NCM, CDM & Quit India Movement',
+              'Tamilians in Freedom Movement (Literary, Journalists, Women)',
+              'CA: April 2026',
+              'Reasoning: Coding-Decoding & Puzzles'
+            ]
+          },
+          {
+            id: 'tnpsc_t09',
+            date: '2026-12-18T14:00:00+05:30',
+            title: 'Test 09: Socio-Political Movements in TN',
+            subject: 'Unit I - TN History',
+            completed: false,
+            topics: [
+              'Justice Party & Development of Rationalism',
+              'Self-Respect Movement & Dravidian Movement',
+              'Tani Tamil Iyakkam (Pure Tamil Movement)',
+              'Thanthai Periyar, Arignar Anna & Reform Scholars',
+              'CA: May 2026',
+              'Reasoning: Relationship Concepts & Similarities/Differences'
+            ]
+          },
+          {
+            id: 'tnpsc_t10',
+            date: '2026-12-22T14:00:00+05:30',
+            title: 'Test 10: Ancient Tamil Society & Thirukkural',
+            subject: 'Unit I - TN History',
+            completed: false,
+            topics: [
+              'Archaeological Excavations: Arikkamedu, Adichanallur, Keezhadi',
+              'Sangam Literature & Advent of Sangam Era',
+              'Thirukkural: Philosophical, Social & Management Principles',
+              'CA: June 2026',
+              'Reasoning: Dice, Direction & Distance'
+            ]
+          },
+          {
+            id: 'tnpsc_t11',
+            date: '2026-12-25T14:00:00+05:30',
+            title: 'Test 11: Constitution & Union Government',
+            subject: 'Unit II - Administration',
+            completed: false,
+            topics: [
+              'Preamble, Salient Features & Sources of Constitution',
+              'Union, States & UTs, Citizenship',
+              'Fundamental Rights, Fundamental Duties & DPSP',
+              'President, VP, PM, Council of Ministers & Parliament',
+              'CA: July 2026',
+              'Reasoning: Logical Venn Diagrams & Statement-Conclusion'
+            ]
+          },
+          {
+            id: 'tnpsc_t12',
+            date: '2026-12-29T14:00:00+05:30',
+            title: 'Test 12: State & Local Governments',
+            subject: 'Unit II - Administration',
+            completed: false,
+            topics: [
+              'CM & Council of Ministers, TN Legislative Assembly',
+              '73rd & 74th Constitutional Amendments',
+              'TN Panchayat Act 1994 & Grama Sabha',
+              'TN Administration: Nature, Evolution & Structure',
+              'CA: August 2026',
+              'Reasoning: Alpha-numeric & Figural Series'
+            ]
+          },
+          {
+            id: 'tnpsc_t13',
+            date: '2027-01-02T14:00:00+05:30',
+            title: 'Test 13: TN Secretariat & District Admin',
+            subject: 'Unit II - Administration',
+            completed: false,
+            topics: [
+              'Secretariat, Chief Secretary to Principal Secretary',
+              'District Collector, DRO, RDO, Tahsildar',
+              'Block Development Officer (BDO), RI & VAO',
+              'CA: September 2026',
+              'Reasoning: Verification of Truth & Address Matching'
+            ]
+          },
+          {
+            id: 'tnpsc_t14',
+            date: '2027-01-05T14:00:00+05:30',
+            title: 'Test 14: E-Governance & Welfare Schemes',
+            subject: 'Unit II - Administration',
+            completed: false,
+            topics: [
+              'TN E-Governance & Mobile-Governance Policy',
+              'TN State Specialised Undertakings & Agencies',
+              'TN Govt Welfare Schemes Since 1990 (Objectives & Impact)',
+              'CA: October 2026',
+              'Reasoning: Calendar & Clock'
+            ]
+          },
+          {
+            id: 'tnpsc_t15',
+            date: '2027-01-08T14:00:00+05:30',
+            title: 'Test 15: Sectional Consolidation (Units I & II)',
+            subject: 'Revision Test',
+            completed: false,
+            topics: [
+              'Unit I: Modern TN History, Society & Culture (75 Qns)',
+              'Unit II: State Administration with reference to TN (85 Qns)',
+              'Reasoning: Portions covered from Test 08 to Test 14 (40 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t16',
+            date: '2027-01-19T14:00:00+05:30',
+            title: 'Test 16: TN Economy & Agriculture',
+            subject: 'Unit IV - TN Economy',
+            completed: false,
+            topics: [
+              'TN Economy Features, State Budget & State Income',
+              'Economic Growth: Agriculture, Industry & Service Sector',
+              'Major Crops, Organic/Inorganic/Contract Farming & FPO',
+              'Agricultural Marketing & TN Agriculture Budgeting',
+              'CA: November 2026',
+              'Reasoning: Permutation & Combination'
+            ]
+          },
+          {
+            id: 'tnpsc_t17',
+            date: '2027-01-22T14:00:00+05:30',
+            title: 'Test 17: Education, Poverty & Population',
+            subject: 'Unit IV - TN Economy',
+            completed: false,
+            topics: [
+              'Illiteracy, GER in Schools/Colleges & Student Welfare Schemes',
+              'Unemployment, Poverty Alleviation & Employment Schemes',
+              'Labour Migration, Population Growth Rate, Sex Ratio & Density',
+              'Population Control Programmes & Family Planning',
+              'CA: December 2026',
+              'Reasoning: Inserting Missing Characters & Word Building'
+            ]
+          },
+          {
+            id: 'tnpsc_t18',
+            date: '2027-01-26T14:00:00+05:30',
+            title: 'Test 18: Health, Women & Marginalised Groups',
+            subject: 'Unit IV - TN Economy',
+            completed: false,
+            topics: [
+              'Child Labour Issues, Health Vital Statistics & Health Schemes',
+              'Women Empowerment, Domestic Violence/Dowry Laws & SHGs',
+              'Marginalised Groups Welfare: SC/ST, Elderly, PwD, Transgender, Minorities',
+              'CA: January 2027',
+              'Reasoning: Numerical & Symbolic Operations'
+            ]
+          },
+          {
+            id: 'tnpsc_t19',
+            date: '2027-01-29T14:00:00+05:30',
+            title: 'Test 19: TN Physical Geography & Agriculture',
+            subject: 'Unit V - TN Geography',
+            completed: false,
+            topics: [
+              'Location, Administrative Units, Relief Features & Major Rivers',
+              'Climate, Monsoon, Soil Classification & Forests/Wildlife Sanctuaries',
+              'Livestock, Dairying, Freshwater/Saline Fishing & Irrigation/Watersheds',
+              'CA: March & April 2026',
+              'Reasoning: Mirror Images & Embedded Figures'
+            ]
+          },
+          {
+            id: 'tnpsc_t20',
+            date: '2027-02-02T14:00:00+05:30',
+            title: 'Test 20: Minerals, Industries & Environment',
+            subject: 'Unit V - TN Geography',
+            completed: false,
+            topics: [
+              'Minerals (Iron Ore, Bauxite) & Power (Coal, Petroleum)',
+              'Industries (Steel, Textiles, Cement, Auto, Sugar) & Transport',
+              'Environmental Pollution in TN & Renewable/Non-Renewable Energy',
+              'CA: May & June 2026',
+              'Reasoning: Visual Reasoning, Figural Classification & Square Completion'
+            ]
+          },
+          {
+            id: 'tnpsc_t21',
+            date: '2027-02-05T14:00:00+05:30',
+            title: 'Test 21: Biodiversity & Sustainable Dev',
+            subject: 'Unit V - TN Geography',
+            completed: false,
+            topics: [
+              'Genetic, Species & Ecosystem Diversity; Threats & Extinction',
+              'In-situ & Ex-situ Conservation & TN Biodiversity Hotspots',
+              'Sustainable Development Goals (SDGs) & Targets',
+              'CA: July & August 2026',
+              'Reasoning: Arithmetical & Logical Reasoning'
+            ]
+          },
+          {
+            id: 'tnpsc_t22',
+            date: '2027-02-09T14:00:00+05:30',
+            title: 'Test 22: Climate Change & Disaster Mgmt',
+            subject: 'Unit V - TN Geography',
+            completed: false,
+            topics: [
+              'Green Energy, Paris Agreement & COP28',
+              'Natural Calamities & Anthropogenic Disasters in TN',
+              'Climate Change Governance, State Action Plan, TNSDMA & NGOs',
+              'CA: Sept & Oct 2026',
+              'Reasoning: Calendar, Clock, P&C, Numerical & Symbolic Ops'
+            ]
+          },
+          {
+            id: 'tnpsc_t23',
+            date: '2027-02-12T14:00:00+05:30',
+            title: 'Test 23: Physics, Chemistry & GIS',
+            subject: 'Unit III - Science & Tech',
+            completed: false,
+            topics: [
+              'Atomic & Nuclear Physics, Electronics, Robotics & Nanotech',
+              'Electrochemical Cells, Batteries, Gaseous Fuels (LPG) & Polymers',
+              'Carbohydrates, Vitamins, Antibiotics & Applications of GIS',
+              'CA: Nov & Dec 2026',
+              'Reasoning: Logical Venn Diagrams & Statement-Conclusion'
+            ]
+          },
+          {
+            id: 'tnpsc_t24',
+            date: '2027-02-16T14:00:00+05:30',
+            title: 'Test 24: Biotechnology & Health Tech',
+            subject: 'Unit III - Science & Tech',
+            completed: false,
+            topics: [
+              'Genetic Engineering, GM Crops (Bt Cotton, Golden Rice) & Tissue Culture',
+              'DNA Fingerprinting, PCR & ELISA in Diagnosis',
+              'IVF, Artificial Insemination, Vaccines & Scientists of Tamil Nadu',
+              'Reasoning: Portions from Test 16 to Test 24 (40 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t25',
+            date: '2027-02-19T14:00:00+05:30',
+            title: 'Test 25: Computer Fundamentals & Networks',
+            subject: 'Unit III - Science & Tech',
+            completed: false,
+            topics: [
+              'Hardware, I/O Devices, Memory (RAM/ROM/EPROM), Storage & CPU',
+              'System & App Software: Windows/Linux Commands, DBMS, Office Apps',
+              'Network Topology, Security, User Authentication & Current Affairs',
+              'Reasoning: Full Syllabus (40 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t26',
+            date: '2027-02-23T14:00:00+05:30',
+            title: 'Test 26: Consolidated Revision (Units III, IV, V)',
+            subject: 'Revision Test',
+            completed: false,
+            topics: [
+              'Unit III: Science & Technology in Development (50 Qns)',
+              'Unit IV: TN Economy & Social Issues in TN (60 Qns)',
+              'Unit V: Geography, Environment, Biodiversity & Disaster Mgmt (50 Qns)',
+              'Reasoning: Full Syllabus (40 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t27',
+            date: '2027-02-26T14:00:00+05:30',
+            title: 'Test 27: Previous Year Questions (PYQ) Mastery',
+            subject: 'Phase 3 - Thematic',
+            completed: false,
+            topics: ['Comprehensive Analysis & High-Yield Testing of TNPSC General Studies PYQs (200 Qns)']
+          },
+          {
+            id: 'tnpsc_t28',
+            date: '2027-03-02T14:00:00+05:30',
+            title: 'Test 28: State Economic & Policy Docs (Part 1)',
+            subject: 'Phase 3 - Thematic',
+            completed: false,
+            topics: ['Union Budget & Tamil Nadu State Budget', 'Tamil Nadu Policy Notes - Part 1 (200 Qns)']
+          },
+          {
+            id: 'tnpsc_t29',
+            date: '2027-03-05T14:00:00+05:30',
+            title: 'Test 29: State Policy Notes & Governance (Part 2)',
+            subject: 'Phase 3 - Thematic',
+            completed: false,
+            topics: ['Tamil Nadu Departmental Policy Notes', 'Sustainable Goals Implementation - Part 2 (200 Qns)']
+          },
+          {
+            id: 'tnpsc_t30',
+            date: '2027-03-09T14:00:00+05:30',
+            title: 'Test 30: Reasoning Specialist Test',
+            subject: 'Phase 3 - Thematic',
+            completed: false,
+            topics: ['Comprehensive Full Syllabus Exam on Aptitude, Reasoning, Logical Analysis & Mental Ability (150 Qns)']
+          },
+          {
+            id: 'tnpsc_t31',
+            date: '2027-03-12T14:00:00+05:30',
+            title: 'Test 31: Personalities, Acts & Institutions',
+            subject: 'Phase 3 - Thematic',
+            completed: false,
+            topics: [
+              'Modern India & TN Freedom Fighters',
+              'Eminent Scientists from Tamil Nadu',
+              'Books, Journals, Organisations & Social Reformers',
+              'Union & TN Historical, Cultural, Scientific & Environmental Institutions (200 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t32',
+            date: '2027-03-16T14:00:00+05:30',
+            title: 'Test 32: Full Unit I Test',
+            subject: 'Phase 4 - Full Unit',
+            completed: false,
+            topics: [
+              'Unit I: Modern History of Tamil Nadu, Tamil Society - Culture & Heritage (150 Qns)',
+              'Reasoning: Full Syllabus (50 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t33',
+            date: '2027-03-19T14:00:00+05:30',
+            title: 'Test 33: Full Unit II Test',
+            subject: 'Phase 4 - Full Unit',
+            completed: false,
+            topics: [
+              'Unit II: Administration of States with reference to Tamil Nadu (150 Qns)',
+              'Reasoning: Full Syllabus (50 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t34',
+            date: '2027-03-23T14:00:00+05:30',
+            title: 'Test 34: Full Unit III Test',
+            subject: 'Phase 4 - Full Unit',
+            completed: false,
+            topics: [
+              'Unit III: Science and Technology in Development (150 Qns)',
+              'Reasoning: Full Syllabus (50 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t35',
+            date: '2027-03-26T14:00:00+05:30',
+            title: 'Test 35: Full Unit IV Test',
+            subject: 'Phase 4 - Full Unit',
+            completed: false,
+            topics: [
+              'Unit IV: Tamil Nadu Economy and Social Issues in Tamil Nadu (150 Qns)',
+              'Reasoning: Full Syllabus (50 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t36',
+            date: '2027-03-30T14:00:00+05:30',
+            title: 'Test 36: Full Unit V Test',
+            subject: 'Phase 4 - Full Unit',
+            completed: false,
+            topics: [
+              'Unit V: Geography of Tamil Nadu, Environment, Biodiversity & Disaster Mgmt (150 Qns)',
+              'Reasoning: Full Syllabus (50 Qns)'
+            ]
+          },
+          {
+            id: 'tnpsc_t37',
+            date: '2027-04-02T14:00:00+05:30',
+            title: 'Test 37: Internal Mock Test - 1',
+            subject: 'Phase 4 - Full Mock',
+            completed: false,
+            topics: ['Complete TNPSC Group IIA Mains Full Syllabus Mock Test 1 (150 GS + 50 Reasoning)']
+          },
+          {
+            id: 'tnpsc_t38',
+            date: '2027-04-06T14:00:00+05:30',
+            title: 'Test 38: Internal Mock Test - 2',
+            subject: 'Phase 4 - Full Mock',
+            completed: false,
+            topics: ['Complete TNPSC Group IIA Mains Full Syllabus Mock Test 2 (150 GS + 50 Reasoning)']
+          },
+          {
+            id: 'tnpsc_t39',
+            date: '2027-04-09T14:00:00+05:30',
+            title: 'Test 39: Internal Mock Test - 3',
+            subject: 'Phase 4 - Full Mock',
+            completed: false,
+            topics: ['Complete TNPSC Group IIA Mains Full Syllabus Mock Test 3 (150 GS + 50 Reasoning)']
+          },
+          {
+            id: 'tnpsc_t40',
+            date: '2027-04-11T14:00:00+05:30',
+            title: 'Test 40: State Level Mock Test',
+            subject: 'Phase 4 - Full Mock',
+            completed: false,
+            topics: [
+              'Real TNPSC Simulation across Tamil Nadu (150 GS + 50 Reasoning)',
+              'Prior online registration mandatory'
+            ]
+          }
+        ];
+
+        return rawSchedule.map(item => ({
+          id: item.id,
+          title: item.title,
+          datetime: new Date(item.date).toISOString(),
+          subject: item.subject,
+          completed: item.completed,
+          topics: item.topics.map(txt => ({ text: txt, done: item.completed }))
+        }));
+      }
+
+      /**
+       * Load state from localStorage (automatically initializes with all 40 TNPSC tests on first open)
+       */
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw === null) {
+            tests = getPreloadedTnpscTests();
+            saveData();
+          } else {
+            tests = JSON.parse(raw) || [];
+          }
+        } catch (err) {
+          console.error('Failed to read localStorage:', err);
+          tests = getPreloadedTnpscTests();
+        }
+      }
+
+      /**
+       * Persist state to localStorage
+       */
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tests));
+        } catch (err) {
+          showToast('Could not save data to browser storage.', 'error');
+        }
+      }
+
+      /**
+       * Toast Notification Helper
+       */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          error: 'bg-rose-600 text-white border-rose-500'
+        };
+        toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border shadow-lg text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+        toast.innerHTML = `
+          <span>${escapeHTML(message)}</span>
+          <button type="button" class="opacity-75 hover:opacity-100 font-bold cursor-pointer">&times;</button>
+        `;
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(6px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+
+      /**
+       * Custom Confirmation Modal
+       */
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateTime(isoString) {
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return 'Invalid Date';
+        const datePart = d.toLocaleDateString('en-IN', {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+        const timePart = d.toLocaleTimeString('en-IN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        return `${datePart} • ${timePart}`;
+      }
+
+      function toDatetimeLocalValue(isoString) {
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return '';
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function getTestStatus(test) {
+        const now = new Date();
+        const target = new Date(test.datetime);
+        const diffMs = target.getTime() - now.getTime();
+
+        const isSameCalendarDay =
+          now.getFullYear() === target.getFullYear() &&
+          now.getMonth() === target.getMonth() &&
+          now.getDate() === target.getDate();
+
+        if (test.completed) {
+          return {
+            code: 'COMPLETED',
+            label: 'COMPLETED',
+            badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+            diffMs
+          };
+        }
+
+        if (isSameCalendarDay && diffMs >= -3600000 * 6) {
+          return {
+            code: 'TODAY',
+            label: 'TODAY • 2:00 PM',
+            badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-300 dark:border-amber-700 animate-pulse',
+            diffMs
+          };
+        }
+
+        if (diffMs < 0) {
+          const daysAgo = Math.max(1, Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24)));
+          return {
+            code: 'OVERDUE',
+            label: daysAgo === 1 ? '1 DAY OVERDUE' : `${daysAgo} DAYS OVERDUE`,
+            badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+            diffMs
+          };
+        }
+
+        const totalMinutes = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMinutes / (60 * 24));
+        const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+
+        let label = '';
+        if (days === 0) {
+          label = hours <= 1 ? 'IN < 1 HOUR' : `IN ${hours} HRS`;
+        } else if (days === 1) {
+          label = 'TOMORROW';
+        } else {
+          label = `IN ${days} DAYS`;
+        }
+
+        return {
+          code: 'UPCOMING',
+          label,
+          badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+          diffMs
+        };
+      }
+
+      /**
+       * Render Hero Spotlight ("Next Upcoming Test") with Live Seconds Countdown
+       */
+      function renderHero() {
+        const total = tests.length;
+        const completedCount = tests.filter(t => t.completed).length;
+        const pct = total === 0 ? 0 : Number(((completedCount / total) * 100).toFixed(1));
+
+        elOverallProgressText.textContent = `${completedCount} / ${total} Tests (${pct}%)`;
+        elOverallProgressBar.style.width = `${pct}%`;
+
+        const sorted = [...tests].sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+        const nowMs = Date.now();
+
+        let nextTest = sorted.find(t => !t.completed && new Date(t.datetime).getTime() >= nowMs - 3600000 * 3);
+        if (!nextTest) {
+          nextTest = sorted.find(t => !t.completed);
+        }
+
+        if (!nextTest) {
+          elHeroContent.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2">
+              <div class="space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  All Caught Up
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  All Scheduled Tests Completed!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  Every test in your schedule has been marked completed. Add Tamil Eligibility tests below as dates are announced.
+                </p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const targetMs = new Date(nextTest.datetime).getTime();
+        const diff = targetMs - nowMs;
+        const isPast = diff < 0;
+        const absDiff = Math.abs(diff);
+
+        const days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((absDiff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((absDiff / 1000 / 60) % 60);
+        const seconds = Math.floor((absDiff / 1000) % 60);
+
+        const pad = n => String(n).padStart(2, '0');
+
+        // Extract CA & Reasoning badges if present in topics
+        const caTopic = (nextTest.topics || []).find(tp => tp.text.toUpperCase().startsWith('CA:'));
+        const reasoningTopic = (nextTest.topics || []).find(tp => tp.text.toUpperCase().startsWith('REASONING:'));
+
+        const topicsHtml = nextTest.topics && nextTest.topics.length > 0
+          ? nextTest.topics.map((tp, idx) => `
+              <button type="button" data-action="toggle-topic" data-id="${nextTest.id}" data-topic-idx="${idx}"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-left transition cursor-pointer ${
+                  tp.done
+                    ? 'bg-emerald-500/20 text-emerald-200 line-through opacity-75 border border-emerald-500/30'
+                    : 'bg-white/10 hover:bg-white/15 text-slate-100 border border-white/10'
+                }">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0 ${tp.done ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                <span>${escapeHTML(tp.text)}</span>
+              </button>
+            `).join('')
+          : `<span class="text-xs text-slate-400 italic">No specific syllabus chapters listed.</span>`;
+
+        elHeroContent.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <!-- Left: Test Title, Date, Badges & Syllabus -->
+            <div class="space-y-3 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                  isPast
+                    ? 'bg-rose-500/25 text-rose-200 border border-rose-400/30'
+                    : 'bg-amber-500/20 text-amber-300 border border-amber-400/35'
+                }">
+                  <span class="w-1.5 h-1.5 rounded-full ${isPast ? 'bg-rose-400' : 'bg-emerald-400 animate-ping'}"></span>
+                  ${isPast ? 'Overdue Next Test' : 'Next Upcoming Test'}
+                </span>
+                ${nextTest.subject ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-slate-200">${escapeHTML(nextTest.subject)}</span>` : ''}
+                ${caTopic ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">${escapeHTML(caTopic.text)}</span>` : ''}
+                ${reasoningTopic ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-400/30">${escapeHTML(reasoningTopic.text)}</span>` : ''}
+              </div>
+
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
+                  ${escapeHTML(nextTest.title)}
+                </h2>
+                <p class="text-xs sm:text-sm text-amber-300/90 font-medium mt-1 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  ${formatDateTime(nextTest.datetime)} (2:00 PM – 5:00 PM)
+                </p>
+              </div>
+
+              <!-- Syllabus Checklist Spotlight -->
+              <div class="pt-1">
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-1.5">What This Test Covers (click to mark revised):</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${topicsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Live Countdown Boxes (Days : Hours : Mins : Secs) + Complete Button -->
+            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="flex flex-col items-center justify-center w-14 sm:w-16 h-16 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <span class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-white">${pad(days)}</span>
+                  <span class="text-[9px] uppercase tracking-wider text-amber-300 font-semibold">Days</span>
+                </div>
+                <span class="text-lg font-bold text-amber-400/60">:</span>
+                <div class="flex flex-col items-center justify-center w-14 sm:w-16 h-16 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <span class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-white">${pad(hours)}</span>
+                  <span class="text-[9px] uppercase tracking-wider text-amber-300 font-semibold">Hours</span>
+                </div>
+                <span class="text-lg font-bold text-amber-400/60">:</span>
+                <div class="flex flex-col items-center justify-center w-14 sm:w-16 h-16 sm:h-18 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <span class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-white">${pad(minutes)}</span>
+                  <span class="text-[9px] uppercase tracking-wider text-amber-300 font-semibold">Mins</span>
+                </div>
+                <span class="text-lg font-bold text-amber-400/60">:</span>
+                <div class="flex flex-col items-center justify-center w-14 sm:w-16 h-16 sm:h-18 rounded-2xl bg-amber-500/20 backdrop-blur-md border border-amber-400/30">
+                  <span class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-amber-300">${pad(seconds)}</span>
+                  <span class="text-[9px] uppercase tracking-wider text-amber-200 font-semibold">Secs</span>
+                </div>
+              </div>
+
+              <button type="button" data-action="toggle-complete" data-id="${nextTest.id}"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Mark Test Completed
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      /**
+       * Update Subject Dropdown & Filter Counts
+       */
+      function updateFiltersMetadata() {
+        const counts = {
+          all: tests.length,
+          upcoming: tests.filter(t => !t.completed).length,
+          completed: tests.filter(t => t.completed).length
+        };
+
+        document.getElementById('count-all').textContent = counts.all;
+        document.getElementById('count-upcoming').textContent = counts.upcoming;
+        document.getElementById('count-completed').textContent = counts.completed;
+
+        const subjects = Array.from(new Set(tests.map(t => (t.subject || '').trim()).filter(Boolean)));
+        const prevVal = elSubjectFilter.value;
+        elSubjectFilter.innerHTML = `<option value="ALL">All Units & Phases (${subjects.length})</option>` +
+          subjects.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+        if (subjects.includes(prevVal)) {
+          elSubjectFilter.value = prevVal;
+        } else {
+          elSubjectFilter.value = 'ALL';
+          currentSubject = 'ALL';
+        }
+      }
+
+      /**
+       * Render Interactive Test Cards List
+       */
+      function renderTestList() {
+        updateFiltersMetadata();
+
+        const sorted = [...tests].sort((a, b) => {
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          return new Date(a.datetime) - new Date(b.datetime);
+        });
+
+        const filtered = sorted.filter(t => {
+          if (currentFilter === 'upcoming' && t.completed) return false;
+          if (currentFilter === 'completed' && !t.completed) return false;
+
+          if (currentSubject !== 'ALL' && (t.subject || '').trim() !== currentSubject) {
+            return false;
+          }
+
+          if (searchQuery.trim() !== '') {
+            const q = searchQuery.toLowerCase();
+            const inTitle = t.title.toLowerCase().includes(q);
+            const inSubject = (t.subject || '').toLowerCase().includes(q);
+            const inTopics = (t.topics || []).some(tp => tp.text.toLowerCase().includes(q));
+            if (!inTitle && !inSubject && !inTopics) return false;
+          }
+
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          elTestList.innerHTML = `
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-2">
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">No tests match your current filter</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Switch between Upcoming, Completed, or All tabs, or clear your search query.</p>
+            </div>
+          `;
+          return;
+        }
+
+        elTestList.innerHTML = filtered.map(test => {
+          const status = getTestStatus(test);
+          const totalTopics = test.topics ? test.topics.length : 0;
+          const doneTopics = test.topics ? test.topics.filter(tp => tp.done).length : 0;
+
+          const topicsMarkup = totalTopics > 0
+            ? `<div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <span class="font-semibold uppercase tracking-wider">Syllabus Portions (${doneTopics}/${totalTopics} revised)</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${test.topics.map((tp, idx) => `
+                    <button type="button" data-action="toggle-topic" data-id="${test.id}" data-topic-idx="${idx}"
+                      class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs border text-left transition cursor-pointer ${
+                        tp.done
+                          ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300 line-through opacity-80'
+                          : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400 dark:hover:border-amber-500'
+                      }">
+                      <span class="w-3.5 h-3.5 rounded flex items-center justify-center border shrink-0 ${
+                        tp.done
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'border-slate-300 dark:border-slate-600 group-hover:border-amber-500'
+                      }">
+                        ${tp.done ? '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                      </span>
+                      <span>${escapeHTML(tp.text)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>`
+            : '';
+
+          return `
+            <article class="test-card rounded-2xl bg-white dark:bg-slate-900 border ${
+              test.completed
+                ? 'border-slate-200/70 dark:border-slate-800/70 opacity-85'
+                : status.code === 'TODAY'
+                  ? 'border-amber-400 dark:border-amber-500 shadow-md shadow-amber-500/10'
+                  : 'border-slate-200 dark:border-slate-800 shadow-sm'
+            } p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide border ${status.badgeClass}">
+                      ${status.label}
+                    </span>
+                    ${test.subject ? `
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        ${escapeHTML(test.subject)}
+                      </span>
+                    ` : ''}
+                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      ${formatDateTime(test.datetime)}
+                    </span>
+                  </div>
+
+                  <h3 class="text-base sm:text-lg font-bold ${test.completed ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-white'}">
+                    ${escapeHTML(test.title)}
+                  </h3>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-start">
+                  <button type="button" data-action="toggle-complete" data-id="${test.id}"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      test.completed
+                        ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        : 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
+                    }">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>${test.completed ? 'Undo' : 'Complete'}</span>
+                  </button>
+
+                  <button type="button" data-action="edit-test" data-id="${test.id}" title="Edit Test"
+                    class="hide-in-widget p-2 rounded-xl text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                  </button>
+
+                  <button type="button" data-action="delete-test" data-id="${test.id}" title="Delete Test"
+                    class="hide-in-widget p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              ${topicsMarkup}
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderHero();
+        renderTestList();
+      }
+
+      /**
+       * Check & trigger Web Notification API alerts for tests within 24 hours
+       */
+      function checkBrowserNotifications() {
+        if (!notificationsEnabled || !('Notification' in window) || Notification.permission !== 'granted') {
+          return;
+        }
+        let notifiedIds = [];
+        try {
+          notifiedIds = JSON.parse(localStorage.getItem(NOTIFIED_IDS_KEY) || '[]');
+        } catch (e) {
+          notifiedIds = [];
+        }
+
+        const now = Date.now();
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+        let updated = false;
+
+        tests.forEach(test => {
+          if (test.completed || notifiedIds.includes(test.id)) return;
+          const diff = new Date(test.datetime).getTime() - now;
+          if (diff > -3600000 && diff <= twentyFourHours) {
+            const syllabusSummary = (test.topics || []).map(t => t.text).join(', ') || 'Check syllabus tracker';
+            new Notification(`Upcoming TNPSC Test: ${test.title}`, {
+              body: `When: ${formatDateTime(test.datetime)}\nPortions: ${syllabusSummary}`
+            });
+            notifiedIds.push(test.id);
+            updated = true;
+          }
+        });
+
+        if (updated) {
+          localStorage.setItem(NOTIFIED_IDS_KEY, JSON.stringify(notifiedIds));
+        }
+      }
+
+      function updateNotifyButtonUI() {
+        const icon = document.getElementById('notify-icon');
+        const label = document.getElementById('notify-label');
+        if (notificationsEnabled) {
+          icon.classList.remove('text-slate-400');
+          icon.classList.add('text-emerald-500');
+          label.textContent = 'Alerts On';
+        } else {
+          icon.classList.add('text-slate-400');
+          icon.classList.remove('text-emerald-500');
+          label.textContent = 'Alerts Off';
+        }
+      }
+
+      /**
+       * Theme Initialization (defaults to dark mode slate/amber aesthetic)
+       */
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      }
+
+      function resetForm() {
+        elEditId.value = '';
+        elTestForm.reset();
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(14, 0, 0, 0);
+        elInputDatetime.value = toDatetimeLocalValue(tomorrow.toISOString());
+
+        elFormHeading.textContent = 'Add Extra Test (e.g., Tamil Eligibility Tests 1–5)';
+        elSubmitBtnText.textContent = 'Add Test to Tracker';
+        elCancelEditBtn.classList.add('hidden');
+      }
+
+      function bindEvents() {
+        // Theme Toggle
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        });
+
+        // Widget View Mode Toggle
+        document.getElementById('btn-widget-mode').addEventListener('click', () => {
+          const active = document.body.classList.toggle('widget-mode');
+          document.getElementById('widget-mode-label').textContent = active ? 'Full View' : 'Widget View';
+          showToast(active ? 'Compact Widget View enabled — snap window to corner!' : 'Switched back to Full Dashboard', 'info');
+        });
+
+        // Notification Alert Toggle
+        document.getElementById('btn-notify-toggle').addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('Browser notifications are not supported in this browser.', 'error');
+            return;
+          }
+          if (notificationsEnabled) {
+            notificationsEnabled = false;
+            localStorage.setItem(NOTIFY_KEY, 'false');
+            updateNotifyButtonUI();
+            showToast('Test reminder alerts turned off.', 'info');
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            notificationsEnabled = true;
+            localStorage.setItem(NOTIFY_KEY, 'true');
+            updateNotifyButtonUI();
+            checkBrowserNotifications();
+            showToast('Desktop test reminders enabled!', 'success');
+          } else if (Notification.permission !== 'denied') {
+            const perm = await Notification.requestPermission();
+            if (perm === 'granted') {
+              notificationsEnabled = true;
+              localStorage.setItem(NOTIFY_KEY, 'true');
+              updateNotifyButtonUI();
+              checkBrowserNotifications();
+              showToast('Desktop test reminders enabled!', 'success');
+            } else {
+              showToast('Notification permission was blocked by browser.', 'error');
+            }
+          } else {
+            showToast('Notifications are blocked in your browser site settings.', 'error');
+          }
+        });
+
+        // Reset to Default 40-Test TNPSC Schedule
+        document.getElementById('btn-reset-default').addEventListener('click', () => {
+          openConfirm(
+            'Reset to Default 40-Test Schedule?',
+            'This will restore all 40 Shankar IAS TNPSC Group II-A Mains tests with Tests 01–07 marked completed and Test 08 active.',
+            () => {
+              tests = getPreloadedTnpscTests();
+              saveData();
+              renderAll();
+              showToast('Restored default 40-test TNPSC Gr-IIA schedule!', 'success');
+            }
+          );
+        });
+
+        // Toggle Add Form Collapse
+        document.getElementById('btn-toggle-form').addEventListener('click', (e) => {
+          const btn = e.currentTarget;
+          const isHidden = elTestForm.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!isHidden));
+          document.getElementById('toggle-form-text').textContent = isHidden ? 'Show Form' : 'Hide Form';
+          document.getElementById('chevron-form').style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        // Add / Edit Form Submit
+        elTestForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = elInputTitle.value.trim();
+          const dtVal = elInputDatetime.value;
+          const subject = elInputSubject.value.trim();
+          const syllabusRaw = elInputSyllabus.value;
+
+          if (!title || !dtVal) {
+            showToast('Please enter both a Test Name and Date/Time.', 'error');
+            return;
+          }
+
+          const isoDate = new Date(dtVal).toISOString();
+          const editId = elEditId.value;
+
+          if (editId) {
+            const idx = tests.findIndex(t => t.id === editId);
+            if (idx !== -1) {
+              const oldTopics = tests[idx].topics || [];
+              const newTopics = parseSyllabusItems(syllabusRaw).map(nt => {
+                const existing = oldTopics.find(ot => ot.text.toLowerCase() === nt.text.toLowerCase());
+                return existing ? { text: nt.text, done: existing.done } : nt;
+              });
+
+              tests[idx] = {
+                ...tests[idx],
+                title,
+                datetime: isoDate,
+                subject,
+                topics: newTopics
+              };
+              showToast('Test updated successfully!', 'success');
+            }
+          } else {
+            tests.push({
+              id: uid(),
+              title,
+              datetime: isoDate,
+              subject,
+              completed: false,
+              topics: parseSyllabusItems(syllabusRaw)
+            });
+            showToast('Test added to your schedule!', 'success');
+          }
+
+          saveData();
+          resetForm();
+          renderAll();
+          checkBrowserNotifications();
+        });
+
+        elCancelEditBtn.addEventListener('click', resetForm);
+
+        // Bulk Paste Modal Controls
+        const bulkModal = document.getElementById('bulk-modal');
+        document.getElementById('btn-open-bulk').addEventListener('click', () => {
+          bulkModal.classList.remove('hidden');
+          bulkModal.classList.add('flex');
+          document.getElementById('bulk-textarea').focus();
+        });
+
+        const closeBulk = () => {
+          bulkModal.classList.add('hidden');
+          bulkModal.classList.remove('flex');
+        };
+        document.getElementById('btn-close-bulk').addEventListener('click', closeBulk);
+        document.getElementById('btn-cancel-bulk').addEventListener('click', closeBulk);
+
+        document.getElementById('btn-import-bulk').addEventListener('click', () => {
+          const raw = document.getElementById('bulk-textarea').value;
+          const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+          if (lines.length === 0) {
+            showToast('Please paste at least one line to import.', 'error');
+            return;
+          }
+
+          let importedCount = 0;
+          lines.forEach(line => {
+            const parts = line.split('|').map(p => p.trim());
+            if (parts.length < 2) return;
+
+            const dateStr = parts[0];
+            const title = parts[1];
+            const subject = parts[2] || '';
+            const syllabus = parts.slice(3).join(', ');
+
+            const normalizedDateStr = dateStr.includes(':') ? dateStr : `${dateStr} 14:00`;
+            const parsedDate = new Date(normalizedDateStr);
+            if (isNaN(parsedDate.getTime()) || !title) return;
+
+            tests.push({
+              id: uid(),
+              title,
+              datetime: parsedDate.toISOString(),
+              subject,
+              completed: false,
+              topics: parseSyllabusItems(syllabus)
+            });
+            importedCount++;
+          });
+
+          if (importedCount > 0) {
+            saveData();
+            renderAll();
+            checkBrowserNotifications();
+            document.getElementById('bulk-textarea').value = '';
+            closeBulk();
+            showToast(`Imported ${importedCount} test(s) into your schedule!`, 'success');
+          } else {
+            showToast('Could not parse lines. Check the YYYY-MM-DD HH:MM | Title | Unit | Topics format.', 'error');
+          }
+        });
+
+        // Filter Pills
+        document.getElementById('filter-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          currentFilter = btn.dataset.filter;
+
+          document.querySelectorAll('.filter-pill').forEach(p => {
+            if (p === btn) {
+              p.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-amber-500 text-slate-950 shadow-sm';
+            } else {
+              p.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+            }
+          });
+          renderTestList();
+        });
+
+        // Search & Subject Filter
+        elSearchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderTestList();
+        });
+
+        elSubjectFilter.addEventListener('change', (e) => {
+          currentSubject = e.target.value;
+          renderTestList();
+        });
+
+        // Delegated Click Events for Hero & Test List Cards
+        document.body.addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('[data-action]');
+          if (!actionBtn) return;
+
+          const action = actionBtn.dataset.action;
+          const id = actionBtn.dataset.id;
+          const test = tests.find(t => t.id === id);
+          if (!test) return;
+
+          if (action === 'toggle-complete') {
+            test.completed = !test.completed;
+            saveData();
+            renderAll();
+            showToast(test.completed ? `Marked "${test.title}" completed!` : `Reopened "${test.title}".`, 'success');
+          } else if (action === 'toggle-topic') {
+            const idx = Number(actionBtn.dataset.topicIdx);
+            if (test.topics && test.topics[idx]) {
+              test.topics[idx].done = !test.topics[idx].done;
+              saveData();
+              renderAll();
+            }
+          } else if (action === 'edit-test') {
+            elTestForm.classList.remove('hidden');
+            document.getElementById('btn-toggle-form').setAttribute('aria-expanded', 'true');
+            document.getElementById('toggle-form-text').textContent = 'Hide Form';
+            document.getElementById('chevron-form').style.transform = 'rotate(0deg)';
+
+            elEditId.value = test.id;
+            elInputTitle.value = test.title;
+            elInputDatetime.value = toDatetimeLocalValue(test.datetime);
+            elInputSubject.value = test.subject || '';
+            elInputSyllabus.value = (test.topics || []).map(tp => tp.text).join('\n');
+
+            elFormHeading.textContent = 'Edit Scheduled Test';
+            elSubmitBtnText.textContent = 'Save Changes';
+            elCancelEditBtn.classList.remove('hidden');
+            elTestForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else if (action === 'delete-test') {
+            openConfirm(
+              'Delete Test Entry?',
+              `Are you sure you want to remove "${test.title}" from your test series tracker?`,
+              () => {
+                tests = tests.filter(t => t.id !== id);
+                if (elEditId.value === id) resetForm();
+                saveData();
+                renderAll();
+                showToast('Test removed from tracker.', 'info');
+              }
+            );
+          }
+        });
+
+        // Confirm Modal Buttons
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          if (typeof confirmCallback === 'function') confirmCallback();
+          closeConfirm();
+        });
+
+        // Export JSON Backup
+        document.getElementById('btn-export').addEventListener('click', () => {
+          const payload = {
+            app: 'TNPSC-GrIIA-Mains-Radar',
+            exportedAt: new Date().toISOString(),
+            tests
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tnpsc-gr2a-mains-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON file downloaded!', 'success');
+        });
+
+        // Import JSON Restore
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            try {
+              const parsed = JSON.parse(evt.target.result);
+              const importedTests = Array.isArray(parsed) ? parsed : parsed.tests;
+              if (!Array.isArray(importedTests)) throw new Error('Invalid format');
+
+              tests = importedTests.map(item => ({
+                id: item.id || uid(),
+                title: String(item.title || 'Untitled Test'),
+                datetime: item.datetime || new Date().toISOString(),
+                subject: String(item.subject || ''),
+                completed: Boolean(item.completed),
+                topics: Array.isArray(item.topics) ? item.topics : []
+              }));
+
+              saveData();
+              renderAll();
+              showToast(`Restored ${tests.length} test(s) from backup!`, 'success');
+            } catch (err) {
+              showToast('Invalid JSON backup file.', 'error');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /**
+       * Initialize Application
+       */
+      function init() {
+        initTheme();
+        loadData();
+
+        if (localStorage.getItem(NOTIFY_KEY) === 'true' && 'Notification' in window && Notification.permission === 'granted') {
+          notificationsEnabled = true;
+        }
+        updateNotifyButtonUI();
+
+        resetForm();
+        bindEvents();
+        renderAll();
+        checkBrowserNotifications();
+
+        // Live 1-second countdown tick for Hero Spotlight
+        setInterval(() => {
+          renderHero();
+        }, 1000);
+
+        // Refresh list badges & browser notifications every 30 seconds
+        setInterval(() => {
+          renderTestList();
+          checkBrowserNotifications();
+        }, 30000);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
